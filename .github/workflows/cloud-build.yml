@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-windows-cpu:
+  build-windows-cuda-rtx50:
     runs-on: windows-latest
     steps:
       - name: Checkout specific commit
@@ -12,14 +12,30 @@ jobs:
         with:
           ref: 24ea7bb78410e0f0f7bbb362e37c60cd9ecfc761
 
+      - name: Setup CUDA Toolkit 12.8
+        uses: Jimver/cuda-toolkit@v0.2.15
+        with:
+          cuda: '12.8.0'
+          method: 'network'
+          sub-packages: '["nvcc", "cudart", "cublas", "cublas_dev", "curand", "curand_dev"]'
+
       - name: Configure CMake
-        run: cmake -B build -DBUILD_SHARED_LIBS=OFF
+        run: cmake -B build -DGGML_CUDA=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_CUDA_ARCHITECTURES="120"
 
       - name: Build Release
         run: cmake --build build --config Release -j
 
+      - name: Copy CUDA DLLs
+        shell: pwsh
+        run: |
+          Copy-Item "$env:CUDA_PATH\bin\cudart64_12.dll" -Destination "build\bin\Release\"
+          Copy-Item "$env:CUDA_PATH\bin\cublas64_12.dll" -Destination "build\bin\Release\"
+          Copy-Item "$env:CUDA_PATH\bin\cublasLt64_12.dll" -Destination "build\bin\Release\"
+
       - name: Upload Binaries
         uses: actions/upload-artifact@v4
         with:
-          name: llama-cpp-windows-cpu
-          path: build/bin/Release/*.exe
+          name: llama-cpp-windows-rtx50
+          path: |
+            build/bin/Release/*.exe
+            build/bin/Release/*.dll
