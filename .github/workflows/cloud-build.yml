@@ -5,9 +5,7 @@ on:
 
 jobs:
   build-windows-cuda-rtx50:
-    runs-on: windows-latest
-    env:
-      NVCC_PREPEND_FLAGS: "-allow-unsupported-compiler"
+    runs-on: windows-2022
     steps:
       - name: Checkout specific commit
         uses: actions/checkout@v5
