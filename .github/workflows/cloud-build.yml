@@ -6,6 +6,8 @@ on:
 jobs:
   build-windows-cuda-rtx50:
     runs-on: windows-latest
+    env:
+      NVCC_PREPEND_FLAGS: "-allow-unsupported-compiler"
     steps:
       - name: Checkout specific commit
         uses: actions/checkout@v5
@@ -23,7 +25,7 @@ jobs:
           sub-packages: '["nvcc", "cudart", "cublas", "cublas_dev", "curand", "curand_dev"]'
 
       - name: Configure CMake (Ninja)
-        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_CUDA_ARCHITECTURES="120" -DCMAKE_CUDA_FLAGS="-allow-unsupported-compiler"
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_CUDA_ARCHITECTURES="120"
 
       - name: Build Release
         run: cmake --build build -j
