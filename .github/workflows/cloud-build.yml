@@ -8,14 +8,14 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout specific commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: 24ea7bb78410e0f0f7bbb362e37c60cd9ecfc761
 
-      - name: Setup CUDA Toolkit 12.8
-        uses: Jimver/cuda-toolkit@v0.2.15
+      - name: Setup CUDA Toolkit 12.8.1
+        uses: Jimver/cuda-toolkit@v0.2.36
         with:
-          cuda: '12.8.0'
+          cuda: '12.8.1'
           method: 'network'
           sub-packages: '["nvcc", "cudart", "cublas", "cublas_dev", "curand", "curand_dev"]'
 
