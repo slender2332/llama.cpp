@@ -1,0 +1,25 @@
+name: Cloud Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows-cpu:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout specific commit
+        uses: actions/checkout@v4
+        with:
+          ref: 24ea7bb78410e0f0f7bbb362e37c60cd9ecfc761
+
+      - name: Configure CMake
+        run: cmake -B build -DBUILD_SHARED_LIBS=OFF
+
+      - name: Build Release
+        run: cmake --build build --config Release -j
+
+      - name: Upload Binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: llama-cpp-windows-cpu
+          path: build/bin/Release/*.exe
