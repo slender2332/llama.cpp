@@ -23,10 +23,10 @@ jobs:
           sub-packages: '["nvcc", "cudart", "cublas", "cublas_dev", "curand", "curand_dev"]'
 
       - name: Configure CMake (Ninja)
-        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_CUDA_ARCHITECTURES="120" -DLLAMA_SERVER_UI=OFF
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_CUDA_ARCHITECTURES="120"
 
       - name: Build Release
-        run: cmake --build build --target llama-cli llama-server -j
+        run: cmake --build build --target llama-cli llama-completion -j
 
       - name: Copy CUDA DLLs
         shell: pwsh
