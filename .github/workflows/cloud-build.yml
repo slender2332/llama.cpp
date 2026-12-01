@@ -23,7 +23,7 @@ jobs:
           sub-packages: '["nvcc", "cudart", "cublas", "cublas_dev", "curand", "curand_dev"]'
 
       - name: Configure CMake (Ninja)
-        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_CUDA_ARCHITECTURES="120" -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_WEBUI=OFF
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_CUDA_ARCHITECTURES="120" -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_WEBUI=OFF -DLLAMA_OPENSSL=OFF -DCMAKE_MSVC_RUNTIME_LIBRARY="MultiThreaded"
 
       - name: Build Release
         run: cmake --build build --target llama-cli llama-server -j
@@ -34,6 +34,7 @@ jobs:
           Copy-Item "$env:CUDA_PATH\bin\cudart64_12.dll" -Destination "build\bin\"
           Copy-Item "$env:CUDA_PATH\bin\cublas64_12.dll" -Destination "build\bin\"
           Copy-Item "$env:CUDA_PATH\bin\cublasLt64_12.dll" -Destination "build\bin\"
+          Copy-Item "$env:CUDA_PATH\bin\curand64_10.dll" -Destination "build\bin\" -ErrorAction SilentlyContinue
 
       - name: Upload Binaries
         uses: actions/upload-artifact@v4
